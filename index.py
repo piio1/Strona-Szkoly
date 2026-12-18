@@ -47,7 +47,6 @@ def form():
                 writer.writerow([imie, nazwisko, przedmiot])
 
         return redirect(url_for('nauczyciele'))
-
     return render_template('dodawanie_nauczycieli.html')
 
 
