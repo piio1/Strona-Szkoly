@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Strona Szkoly{% endblock %}
+
+{% block heading %}Witamy na stronie szkoly{% endblock %}
+
+{% block content %}
+    <h2>Dodawanie nauczycieli</h2>
+    <form method="POST" action="{{ url_for('form') }}">
+        <label for="imie">Imię:</label>
+        <input type="text" id="imie" name="imie" required><br><br>
+
+        <label for="nazwisko">Nazwisko:</label>
+        <input type="text" id="nazwisko" name="nazwisko" required><br><br>
+
+        <label for="przedmiot">Przedmiot:</label>
+        <input type="text" id="przedmiot" name="przedmiot" required><br><br>
+
+        <input type="submit" value="Dodaj nauczyciela">
+    </form>
+{% endblock %}
