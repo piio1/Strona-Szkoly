@@ -37,23 +37,5 @@
         </div>
     </footer>
 
-    <button class="assistant-toggle" type="button" aria-label="Otwórz asystenta AI" aria-controls="assistant-panel" aria-expanded="false">
-        <span aria-hidden="true">✦</span>
-    </button>
-    <section class="assistant-panel" id="assistant-panel" aria-label="Asystent szkoły" hidden>
-        <div class="assistant-header">
-            <div><strong>Asystent szkoły</strong><small>Pomoc w sprawach szkolnych</small></div>
-            <button class="assistant-close" type="button" aria-label="Zamknij">×</button>
-        </div>
-        <div class="assistant-messages" aria-live="polite">
-            <p class="assistant-message assistant-bot">Dzień dobry! W czym mogę pomóc?</p>
-        </div>
-        <form class="assistant-form">
-            <label class="sr-only" for="assistant-input">Napisz pytanie</label>
-            <input id="assistant-input" type="text" maxlength="300" placeholder="Zadaj pytanie..." autocomplete="off">
-            <button type="submit">Wyślij</button>
-        </form>
-    </section>
-    <script src="{{ url_for('static', filename='assistant.js') }}"></script>
 </body>
 </html>
