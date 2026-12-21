@@ -1,11 +1,20 @@
 {% extends "base.html" %}
 
-{% block title %}Strona Szkoly{% endblock %}
-
-{% block heading %}Witamy na stronie szkoly{%endblock %}
-
+{% block title %}Informacje o szkole{% endblock %}
+{% block heading %}Informacje o szkole{% endblock %}
 
 {% block content %}
-    <p>To jest strona informacyjna naszej szkoły.</p>
-    <img class="school-image" src="{{ url_for('static', filename='images/Zdjecie1.jpeg') }}" alt="Zdjęcie szkoły">
+    <section class="school-info">
+        <div class="info-copy">
+            <p class="eyebrow">O naszej szkole</p>
+            <h2>Zespół Szkół</h2>
+            <p>Strona informacyjna szkoły — miejsce aktualności, danych organizacyjnych i kontaktu z kadą.</p>
+            <dl class="contact-list">
+                <div><dt>Adres</dt><dd>ul. Szkolna 1, 24-200 Bełżyce</dd></div>
+                <div><dt>Sekretariat</dt><dd>tel. 000 000 000</dd></div>
+                <div><dt>E-mail</dt><dd>sekretariat@zs.edu.pl</dd></div>
+            </dl>
+        </div>
+        <img class="school-image" src="{{ url_for('static', filename='images/Zdjecie1.jpeg') }}" alt="Budynek szkoły">
+    </section>
 {% endblock %}

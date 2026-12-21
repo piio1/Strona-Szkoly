@@ -5,9 +5,43 @@
 {% block heading %}Witamy na stronie szkoly{% endblock %}
 
 {% block content %}
-    <p>To jest strona główna naszej szkoły.</p>
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Witamy w szkole</p>
+            <h2>Dobry start na każdym etapie edukacji</h2>
+            <p>Aktualności, informacje o szkole i łatwy dostęp do najważniejszych działów serwisu.</p>
+            <div class="hero-actions">
+                <a class="button-primary" href="{{ url_for('informacje') }}">Informacje o szkole</a>
+                <a class="button-secondary" href="{{ url_for('nauczyciele') }}">Lista nauczycieli</a>
+            </div>
+        </div>
+        <img src="{{ url_for('static', filename='images/Zdjecie1.jpeg') }}" alt="Budynek szkoły">
+    </section>
 
-    
-    <button onclick="window.location.href='/informacje'">Informacje</button>
-    <button onclick="window.location.href='/nauczyciele'">Nauczyciele</button>
+    <section class="assistant-home">
+        <div>
+            <p class="eyebrow">Pomoc online</p>
+            <h2>Asystent AI szkoły</h2>
+            <p>Zadaj pytanie o nauczycieli, zajęcia, rekrutację lub dane kontaktowe.</p>
+        </div>
+        <button class="assistant-open-from-main" type="button">Zadaj pytanie</button>
+    </section>
+
+    <section class="quick-section">
+        <div class="section-heading"><p class="eyebrow">Szybki wybór</p><h2>Najważniejsze informacje</h2></div>
+        <div class="quick-grid">
+            <a class="quick-card" href="{{ url_for('nauczyciele') }}"><span class="quick-icon">👥</span><div><h3>Nauczyciele</h3><p>Zobacz listę kadry i przedmioty.</p></div></a>
+            <a class="quick-card" href="{{ url_for('informacje') }}"><span class="quick-icon">i</span><div><h3>Informacje</h3><p>Adres, kontakt i dane organizacyjne.</p></div></a>
+            <a class="quick-card" href="{{ url_for('form') }}"><span class="quick-icon">+</span><div><h3>Dodaj nauczyciela</h3><p>Uzupełnij listę kadry szkoły.</p></div></a>
+        </div>
+    </section>
+
+    <section class="news-section">
+        <div class="section-heading"><p class="eyebrow">Bieżące sprawy</p><h2>Aktualności i komunikaty</h2></div>
+        <div class="news-grid">
+            <article class="news-card"><time datetime="2026-09-01">1 września</time><h3>Rozpoczęcie roku szkolnego</h3><p>Witamy uczniów i nauczycieli w nowym roku szkolnym.</p></article>
+            <article class="news-card"><time datetime="2026-12-21">21 grudnia</time><h3>Kontakt z sekretariatem</h3><p>W sprawach organizacyjnych i dokumentów zapraszamy do sekretariatu.</p></article>
+            <article class="news-card"><time datetime="2026-12-21">Na bieżąco</time><h3>Wsparcie asystenta</h3><p>Korzystaj z asystenta szkoły, aby szybko znaleźć najważniejsze informacje.</p></article>
+        </div>
+    </section>
 {% endblock %}

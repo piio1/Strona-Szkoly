@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Wyszukiwarka{% endblock %}
+{% block heading %}Wyniki wyszukiwania{% endblock %}
+
+{% block content %}
+    <section class="search-page">
+        <h2>Wyszukaj w serwisie</h2>
+        <form class="search-form" action="{{ url_for('szukaj') }}" method="GET">
+            <label class="sr-only" for="search-query">Fraza</label>
+            <input id="search-query" type="search" name="q" value="{{ query }}" placeholder="Wpisz szukaną frazę">
+            <button type="submit">Szukaj</button>
+        </form>
+
+        {% if query %}
+            <p class="search-summary">Wyniki dla: <strong>{{ query }}</strong></p>
+            {% if results %}
+                <div class="search-results">
+                    {% for result in results %}
+                        <article>
+                            <h3><a href="{{ result.url }}">{{ result.title }}</a></h3>
+                            <p>{{ result.text }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Nie znaleziono pasujących stron.</p>
+            {% endif %}
+        {% endif %}
+    </section>
+{% endblock %}

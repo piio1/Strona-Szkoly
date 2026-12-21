@@ -7,24 +7,53 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Przejdź do treści</a>
     <header class="site-header">
-        <div class="container">
-            <h1>{% block heading %}Strona Szkoly{% endblock %}</h1>
+        <div class="container header-inner">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark">ZS</span>
+                <span><strong>Zespół Szkół</strong><small>Strona szkolna</small></span>
+            </a>
             <nav class="site-nav" aria-label="Nawigacja główna">
                 <a href="{{ url_for('home') }}">Strona główna</a>
                 <a href="{{ url_for('informacje') }}">Informacje</a>
                 <a href="{{ url_for('nauczyciele') }}">Nauczyciele</a>
             </nav>
+            <form class="header-search" action="{{ url_for('szukaj') }}" method="GET" role="search">
+                <label class="sr-only" for="header-query">Szukaj w serwisie</label>
+                <input id="header-query" type="search" name="q" placeholder="Szukaj" autocomplete="off">
+                <button type="submit" aria-label="Szukaj">⌕</button>
+            </form>
         </div>
     </header>
 
-    <main class="container main-content">
+    <main id="main-content" class="container main-content">
         {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
-        <div class="container">
-            <p>&copy; 2026 Strona Szkoly</p>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Zespół Szkół</p>
+            <p><a href="{{ url_for('informacje') }}">Kontakt i dane szkoły</a></p>
         </div>
     </footer>
+
+    <button class="assistant-toggle" type="button" aria-label="Otwórz asystenta AI" aria-controls="assistant-panel" aria-expanded="false">
+        <span aria-hidden="true">✦</span>
+    </button>
+    <section class="assistant-panel" id="assistant-panel" aria-label="Asystent szkoły" hidden>
+        <div class="assistant-header">
+            <div><strong>Asystent szkoły</strong><small>Pomoc w sprawach szkolnych</small></div>
+            <button class="assistant-close" type="button" aria-label="Zamknij">×</button>
+        </div>
+        <div class="assistant-messages" aria-live="polite">
+            <p class="assistant-message assistant-bot">Dzień dobry! W czym mogę pomóc?</p>
+        </div>
+        <form class="assistant-form">
+            <label class="sr-only" for="assistant-input">Napisz pytanie</label>
+            <input id="assistant-input" type="text" maxlength="300" placeholder="Zadaj pytanie..." autocomplete="off">
+            <button type="submit">Wyślij</button>
+        </form>
+    </section>
+    <script src="{{ url_for('static', filename='assistant.js') }}"></script>
 </body>
 </html>
